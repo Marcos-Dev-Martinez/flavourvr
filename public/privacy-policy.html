@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for FlavourVR, a portfolio demonstration project. No personal data is collected.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0A0F1E">
+  <title>Privacy Policy — FlavourVR</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #0A0F1E;
+      --bg-card:  #111827;
+      --blue:     #1E40AF;
+      --accent:   #3B82F6;
+      --accent2:  #60A5FA;
+      --text:     #F1F5F9;
+      --muted:    #94A3B8;
+      --border:   #1E293B;
+      --radius:   12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      background: rgba(10,15,30,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-weight: 800; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back {
+      font-size: 0.875rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 10%;
+    }
+    .hero-label {
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+    .hero p { color: var(--muted); font-size: 0.9rem; }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card h3 {
+      font-size: 0.95rem; font-weight: 600;
+      margin: 1.2rem 0 0.4rem;
+      color: var(--text);
+    }
+    .card p, .card li {
+      font-size: 0.9rem; color: var(--muted);
+      line-height: 1.75;
+    }
+    .card ul { padding-left: 1.4rem; margin-top: 0.5rem; }
+    .card li { margin-bottom: 0.35rem; }
+    .card strong { color: var(--text); }
+    .card a { color: var(--accent); }
+
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(59,130,246,0.10);
+      border: 1px solid rgba(59,130,246,0.20);
+      border-radius: 4px;
+      padding: 0.1em 0.35em;
+      color: var(--accent2, #60A5FA);
+    }
+
+    .highlight {
+      background: rgba(59,130,246,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 0.9rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .highlight strong { color: var(--text); }
+
+    .update-box {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); }
+
+
+    /* ── Foco visible (WCAG 2.1 AA — 2.4.7) ─────────────────────── */
+    :focus-visible {
+      outline: 3px solid #60A5FA;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    /* ── Saltar al contenido (WCAG 2.1 nivel A — 2.4.1) ─────────── */
+    .skip-link {
+      position: absolute; left: 50%; top: 0;
+      transform: translate(-50%, -120%);
+      z-index: 200;
+      background: var(--accent); color: #0A0F1E;
+      font-weight: 700; font-size: 0.9rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 8px 8px;
+      transition: transform .2s;
+    }
+    .skip-link:focus { transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 2.5rem 1rem; }
+      .hero { padding: 2rem 5%; }
+      .card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#contenido" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-logo">Flavour<span>VR</span></a>
+  <a href="index.html" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Back to site
+  </a>
+</nav>
+
+<div class="hero">
+  <p class="hero-label">Legal</p>
+  <h1>Privacy Policy</h1>
+  <p>Last updated: August 2026 · Compliant with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD)</p>
+</div>
+
+<main id="contenido">
+
+  <div class="card">
+    <h2>🎬 A demonstration project</h2>
+    <div class="highlight">
+      <strong>FlavourVR is a portfolio demonstration, not a commercial service.</strong>
+      No tours are sold, no bookings are processed and no payments are taken. Company
+      figures, customer reviews and ratings shown on the site are <strong>fictional
+      sample content</strong> created to illustrate the interface design.
+    </div>
+    <p>
+      It was built by Marcos Martínez to showcase front-end development work with HTML,
+      CSS and JavaScript. If you reached this page expecting a real travel service,
+      there isn't one.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🧑‍💼 1. Data controller</h2>
+    <p>In accordance with Article 13 of the <strong>GDPR</strong>:</p>
+    <div class="highlight">
+      <strong>Name:</strong> Marcos Martínez<br>
+      <strong>Email:</strong> <a href="mailto:marcos.dev.martinez@gmail.com">marcos.dev.martinez@gmail.com</a><br>
+      <strong>Location:</strong> Valencia, Spain<br>
+      <strong>Status:</strong> Individual — personal project, no commercial activity
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 2. What data is collected</h2>
+    <p><strong>None.</strong> This site does not collect, store or process personal data:</p>
+    <ul>
+      <li>There is <strong>no working booking or checkout form</strong>. The booking interface is a non-functional mock-up kept for display purposes; it does not submit or store anything.</li>
+      <li>There are <strong>no user accounts</strong> and no login.</li>
+      <li>There is <strong>no payment processing</strong> of any kind.</li>
+      <li>There are <strong>no analytics</strong>, trackers or advertising tools.</li>
+    </ul>
+    <p style="margin-top:.75rem">
+      The site is hosted on <strong>Firebase</strong> (Google Ireland Limited), which
+      automatically logs technical connection data such as IP addresses for security and
+      service operation. That logging belongs to the hosting provider and is not used to
+      identify anyone.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🍪 3. Cookies</h2>
+    <p>
+      This site does <strong>not use cookies</strong>, local browser storage, tracking
+      pixels or fingerprinting. Because nothing is stored on your device beyond what is
+      strictly necessary to display the page, no prior consent is required under
+      <strong>Article 22.2 of Spanish Law 34/2002 (LSSI-CE)</strong> and no cookie banner
+      is shown.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>✅ 4. Your rights</h2>
+    <p>
+      Since no personal data is collected, there is normally nothing to access, rectify
+      or erase. Even so, you may exercise your rights of access, rectification, erasure,
+      restriction, portability and objection under the GDPR by writing to
+      <a href="mailto:marcos.dev.martinez@gmail.com">marcos.dev.martinez@gmail.com</a>.
+      You also have the right to lodge a complaint with the
+      <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer"><strong>Spanish Data Protection Agency (AEPD)</strong></a>.
+    </p>
+  </div>
+
+  <div class="update-box">
+    <strong>FlavourVR Privacy Policy</strong> · Version 1.0 · August 2026<br>
+    This policy may be updated. The revision date is shown in the header.
+  </div>
+
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> FlavourVR ·
+    <a href="index.html">Home</a> ·
+    <a href="terms-of-use.html">Terms of Use</a> ·
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+  (function () {
+    try {
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    } catch (e) {}
+  })();
+</script>
+
+</body>
+</html>

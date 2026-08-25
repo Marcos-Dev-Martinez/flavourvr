@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlavourVR - Taste the World 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --orange: #FF4D1C;
+  --yellow: #FFD600;
+  --dark: #111111;
+  --grey: #666;
+  --light: #f5f5f5;
+  --white: #ffffff;
+}
+body { font-family: 'Poppins', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; }
+
+/* NAVBAR */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(255,255,255,0.95); border-bottom: 2px solid #eee;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 65px; backdrop-filter: blur(8px);
+  transition: box-shadow 0.3s;
+}
+.logo-text { font-size: 1.4rem; font-weight: 800; color: var(--dark); text-decoration: none; }
+.logo-text span { color: var(--orange); }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+.nav-links a { text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--dark); transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-btn { background: var(--orange); color: white !important; padding: 0.5rem 1.2rem; border-radius: 8px; }
+.nav-btn:hover { background: #e03a0a !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; }
+.mobile-menu {
+  display: none; position: fixed; top: 65px; left: 0; right: 0;
+  background: white; border-bottom: 2px solid #eee;
+  flex-direction: column; padding: 1.5rem 2rem; gap: 1rem; z-index: 998;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { text-decoration: none; font-weight: 600; color: var(--dark); font-size: 1rem; }
+
+/* OFFER BAR */
+.offer-bar {
+  background: var(--orange); color: white;
+  text-align: center; padding: 0.6rem 3rem;
+  font-size: 0.85rem; font-weight: 600;
+  margin-top: 65px; position: relative;
+}
+.offer-bar code {
+  background: rgba(255,255,255,0.25); padding: 0.1rem 0.5rem;
+  border-radius: 4px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 700;
+}
+.offer-close { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 1rem; opacity: 0.8; }
+
+/* HERO */
+#hero {
+  min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 4rem 1.5rem 4rem;
+  background: linear-gradient(160deg, #fff 0%, #fff5f0 60%, #fffbf0 100%);
+}
+#hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -1.5px; }
+#hero h1 .highlight { color: var(--orange); }
+#hero > p { font-size: 1rem; color: var(--grey); max-width: 480px; line-height: 1.7; margin: 0 auto 2.2rem; }
+.hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.85rem 1.8rem; border-radius: 8px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--orange); color: white; }
+.btn-primary:hover { background: #e03a0a; }
+.btn-outline { background: white; color: var(--dark); border-color: #ddd; }
+.btn-outline:hover { border-color: var(--dark); }
+.hero-img { margin-top: 3rem; width: 100%; max-width: 680px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+.hero-img img { width: 100%; height: 340px; object-fit: cover; display: block; }
+.hero-tags { display: flex; gap: 0.7rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+.hero-tag { background: #f5f5f5; border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.8rem; font-weight: 600; color: var(--grey); }
+
+/* ABOUT */
+#about { background: var(--dark); padding: 5rem 1.5rem; }
+.container { max-width: 1080px; margin: 0 auto; }
+.section-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange); margin-bottom: 0.5rem; }
+#about .section-label { color: var(--yellow); }
+#about h2 { color: white; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 1rem; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; margin-top: 2.5rem; }
+.about-text p { color: #aaa; line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+.about-text strong { color: var(--yellow); }
+.about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.acard { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.2rem; transition: background 0.2s; }
+.acard:hover { background: rgba(255,214,0,0.08); border-color: rgba(255,214,0,0.25); }
+.acard-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.acard h4 { color: white; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.acard p { color: #777; font-size: 0.8rem; line-height: 1.5; }
+.btn-yellow { background: var(--yellow); color: var(--dark); border: none; }
+.btn-yellow:hover { background: #e5c000; }
+
+/* CAROUSEL */
+#carousel-section { background: #f9f9f9; padding: 4rem 0; }
+.carousel-header { text-align: center; padding: 0 1.5rem; margin-bottom: 2rem; }
+.carousel-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; }
+.carousel-header p { color: var(--grey); font-size: 0.92rem; }
+.carousel-wrap { overflow: hidden; position: relative; cursor: grab; }
+.carousel-wrap.dragging { cursor: grabbing; }
+.carousel-track { display: flex; gap: 1.2rem; padding: 0.5rem 1.5rem 1.2rem; transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
+.c-slide { min-width: 300px; flex-shrink: 0; background: white; border-radius: 14px; border: 1px solid #e5e5e5; overflow: hidden; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+.c-slide:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.1); }
+.c-slide-img { height: 190px; overflow: hidden; position: relative; }
+.c-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; pointer-events: none; }
+.c-slide:hover .c-slide-img img { transform: scale(1.05); }
+.c-slide-badge { position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(0,0,0,0.55); color: white; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 100px; backdrop-filter: blur(4px); }
+.c-slide-body { padding: 1.1rem 1.2rem 1.3rem; }
+.c-slide-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.c-slide-body p { font-size: 0.82rem; color: var(--grey); line-height: 1.55; margin-bottom: 0.9rem; }
+.c-slide-footer { display: flex; align-items: center; justify-content: space-between; }
+.c-slide-price { font-size: 0.95rem; font-weight: 800; color: var(--orange); }
+.c-slide-btn { background: var(--orange); color: white; border: none; border-radius: 7px; padding: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background 0.2s; }
+.c-slide-btn:hover { background: #e03a0a; }
+.carousel-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.2rem; padding: 0 1.5rem; }
+.cnav-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ddd; background: white; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.cnav-btn:hover { border-color: var(--orange); color: var(--orange); }
+.carousel-dots { display: flex; gap: 6px; }
+.cdot { width: 8px; height: 8px; border-radius: 50%; background: #ddd; cursor: pointer; transition: all 0.2s; }
+.cdot.active { background: var(--orange); transform: scale(1.3); }
+
+/* PHOTO CAROUSEL */
+#photo-section { background: var(--dark); padding: 4rem 0; }
+.photo-header { text-align: center; padding: 0 1.5rem; margin-bottom: 2rem; }
+.photo-header .section-label { color: var(--yellow); }
+.photo-header h2 { color: white; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; }
+.photo-header p { color: #999; font-size: 0.9rem; }
+.photo-track-wrap { overflow: hidden; cursor: grab; }
+.photo-track-wrap.dragging { cursor: grabbing; }
+.photo-track { display: flex; gap: 1rem; padding: 0.5rem 1.5rem 1rem; user-select: none; }
+.p-slide { min-width: 330px; height: 210px; flex-shrink: 0; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 6px 24px rgba(0,0,0,0.4); }
+.p-slide img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; transition: transform 0.4s; }
+.p-slide:hover img { transform: scale(1.04); }
+.p-slide-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; font-weight: 600; font-size: 0.88rem; padding: 1.5rem 1rem 0.75rem; }
+.drag-hint { text-align: center; margin-top: 0.75rem; color: #555; font-size: 0.78rem; letter-spacing: 0.06em; }
+
+/* TOUR DETAILS */
+#destinations { background: #f9f9f9; padding: 5rem 1.5rem; }
+#destinations h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; }
+#destinations .sub { color: var(--grey); font-size: 0.95rem; margin-bottom: 2.5rem; max-width: 520px; }
+.dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.dcard { background: white; border-radius: 14px; border: 1px solid #e5e5e5; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.dcard:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+.dcard-photo { height: 160px; overflow: hidden; position: relative; }
+.dcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dcard-photo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55), transparent); display: flex; align-items: flex-end; padding: 0.8rem 1rem; }
+.dcard-photo-overlay span { color: white; font-weight: 700; font-size: 0.95rem; }
+.dcard-body { padding: 1.1rem 1.2rem 1.25rem; }
+.dcard-body ul { list-style: none; margin-bottom: 0.9rem; }
+.dcard-body ul li { font-size: 0.85rem; color: #444; padding: 0.2rem 0; display: flex; gap: 0.5rem; }
+.dcard-body ul li::before { content: "→"; color: var(--orange); flex-shrink: 0; }
+.dcard-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; border-radius: 100px; padding: 0.22rem 0.75rem; font-size: 0.75rem; font-weight: 700; }
+.pill-grey { background: #f0f0f0; color: #444; }
+.pill-orange { background: var(--orange); color: white; }
+.pill-yellow { background: var(--yellow); color: var(--dark); }
+
+/* EXPERIENCE */
+#experience { background: var(--dark); padding: 5rem 1.5rem; }
+#experience .section-label { color: var(--yellow); }
+#experience h2 { color: white; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+#experience .sub { color: #999; text-align: center; font-size: 0.95rem; margin: 0 auto 3rem; max-width: 500px; }
+.exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ebox { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; transition: background 0.2s, border-color 0.2s; }
+.ebox:hover { background: rgba(255,77,28,0.07); border-color: rgba(255,77,28,0.2); }
+.ebox-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.ebox h3 { color: white; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.ebox p { color: #666; font-size: 0.82rem; line-height: 1.65; }
+
+/* REVIEWS */
+#reviews { background: white; padding: 5rem 1.5rem; }
+#reviews h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; }
+#reviews .sub { color: var(--grey); font-size: 0.95rem; margin-bottom: 2.5rem; max-width: 480px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.rcard { background: #f9f9f9; border: 1px solid #eee; border-radius: 14px; padding: 1.4rem; transition: transform 0.2s, box-shadow 0.2s; }
+.rcard:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.07); }
+.rcard-head { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.9rem; }
+.rcard-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0; }
+.rcard-name { font-weight: 700; font-size: 0.9rem; }
+.rcard-from { font-size: 0.78rem; color: var(--grey); }
+.rcard-stars { color: #FFD600; font-size: 0.88rem; margin-bottom: 0.5rem; }
+.rcard-text { font-size: 0.85rem; color: #444; line-height: 1.65; }
+.rcard-tag { display: inline-block; margin-top: 0.8rem; background: rgba(255,77,28,0.08); color: var(--orange); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.2rem 0.6rem; border-radius: 100px; }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #eee; }
+.stat { text-align: center; }
+.stat-num { font-size: 2rem; font-weight: 800; color: var(--dark); }
+.stat-label { font-size: 0.8rem; color: var(--grey); margin-top: 0.2rem; }
+
+/* FAQ */
+#faq { background: #f9f9f9; padding: 5rem 1.5rem; }
+#faq h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+#faq .sub { color: var(--grey); text-align: center; font-size: 0.95rem; margin: 0 auto; }
+.faq-list { max-width: 700px; margin: 2.5rem auto 0; }
+.faq-item { background: white; border: 1px solid #e5e5e5; border-radius: 12px; margin-bottom: 0.75rem; overflow: hidden; }
+.faq-q { width: 100%; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.25rem; text-align: left; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--dark); transition: background 0.15s; }
+.faq-q:hover { background: #fafafa; }
+.faq-icon { font-size: 1.1rem; color: var(--orange); transition: transform 0.3s; flex-shrink: 0; margin-left: 1rem; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-ans { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; font-size: 0.87rem; color: #555; line-height: 1.75; padding: 0 1.25rem; }
+.faq-item.open .faq-ans { max-height: 250px; padding: 0 1.25rem 1.1rem; }
+
+/* BOOK */
+#book { background: var(--dark); padding: 5rem 1.5rem; }
+#book .section-label { color: var(--yellow); }
+#book h2 { color: white; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.5rem; }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 1rem; }
+.steps { margin-top: 2rem; }
+.step { display: flex; gap: 1.2rem; margin-bottom: 1.75rem; }
+.step-num { width: 44px; height: 44px; flex-shrink: 0; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; }
+.step h4 { color: white; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.step p { color: #888; font-size: 0.85rem; line-height: 1.6; }
+.step strong { color: var(--yellow); }
+.book-box { background: var(--orange); border-radius: 20px; padding: 2.5rem; text-align: center; color: white; }
+.book-box-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+.book-box h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.book-box p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 1.75rem; line-height: 1.6; }
+.btn-white { background: white; color: var(--orange); border: none; }
+.btn-white:hover { background: #f0f0f0; }
+.book-note { font-size: 0.75rem; opacity: 0.6; margin-top: 1rem; }
+
+/* FOOTER */
+footer { background: #0a0a0a; padding: 3.5rem 1.5rem 2rem; }
+.footer-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #222; }
+.footer-brand p { color: #555; font-size: 0.85rem; line-height: 1.7; margin: 0.75rem 0 1.25rem; }
+.socials { display: flex; gap: 0.6rem; }
+.social-link { width: 36px; height: 36px; border-radius: 8px; background: #1a1a1a; border: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1rem; transition: background 0.2s; cursor: pointer; }
+.social-link:hover { background: var(--orange); }
+.footer-col h4 { color: white; font-size: 0.85rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.5rem; }
+.footer-col ul a { color: #555; font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+.footer-col ul a:hover { color: white; }
+.footer-bottom { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { color: #333; font-size: 0.8rem; }
+.footer-badges { display: flex; gap: 0.5rem; }
+.badge { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 0.22rem 0.65rem; font-size: 0.72rem; color: #555; font-weight: 600; }
+
+/* PAYMENT PAGE */
+#payment-page { display: none; position: fixed; inset: 0; z-index: 9999; background: #f5f5f5; overflow-y: auto; }
+#payment-page.visible { display: block; }
+.pay-topbar { background: var(--dark); padding: 1rem 2rem; display: flex; align-items: center; gap: 1.5rem; position: sticky; top: 0; z-index: 10; }
+.pay-back-btn { background: none; border: none; color: white; cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: 'Poppins', sans-serif; display: flex; align-items: center; gap: 0.35rem; opacity: 0.7; transition: opacity 0.2s; }
+.pay-back-btn:hover { opacity: 1; }
+.pay-topbar-logo { color: white; font-weight: 800; font-size: 1.1rem; }
+.pay-topbar-logo span { color: var(--yellow); }
+.pay-lock { margin-left: auto; color: #666; font-size: 0.8rem; font-weight: 600; }
+.pay-content { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: grid; grid-template-columns: 1fr 360px; gap: 2.5rem; }
+.pay-left h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.3rem; }
+.pay-left > p { color: var(--grey); font-size: 0.88rem; margin-bottom: 2rem; }
+.form-section { margin-bottom: 2rem; }
+.form-section h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1.5px solid #e0e0e0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.9rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+.form-field label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #333; }
+.form-field input, .form-field select { border: 1.5px solid #ddd; border-radius: 8px; padding: 0.7rem 0.9rem; font-family: 'Poppins', sans-serif; font-size: 0.92rem; color: var(--dark); background: white; outline: none; transition: border-color 0.2s; }
+.form-field input:focus, .form-field select:focus { border-color: var(--orange); }
+.card-wrap { position: relative; }
+.card-wrap input { width: 100%; padding-right: 5.5rem; }
+.card-logos { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+.clogo { padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.5rem; font-weight: 800; color: white; }
+.clogo-visa { background: #1a1f71; }
+.clogo-mc { background: linear-gradient(to right, #eb001b, #f79e1b); }
+.pay-methods { display: flex; gap: 0.7rem; margin-bottom: 1.5rem; }
+.pay-method { flex: 1; border: 1.5px solid #ddd; border-radius: 8px; padding: 0.7rem; text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; background: white; }
+.pay-method.active { border-color: var(--orange); background: #fff5f0; color: var(--orange); }
+.pay-submit { width: 100%; padding: 1rem; background: var(--orange); color: white; border: none; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; margin-top: 0.5rem; }
+.pay-submit:hover { background: #e03a0a; transform: translateY(-2px); }
+.pay-note { text-align: center; margin-top: 0.75rem; font-size: 0.78rem; color: var(--grey); }
+
+/* ORDER CARD */
+.order-card { background: white; border-radius: 14px; border: 1px solid #e5e5e5; padding: 1.5rem; position: sticky; top: 80px; height: fit-content; }
+.order-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid #eee; }
+.order-dest-box { background: #f9f9f9; border-radius: 10px; padding: 0.9rem; display: flex; gap: 0.9rem; align-items: center; margin-bottom: 1.2rem; }
+.order-emoji { font-size: 2rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 8px; flex-shrink: 0; }
+.order-dest-name { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.15rem; }
+.order-dest-sub { font-size: 0.78rem; color: var(--grey); }
+.order-lines { list-style: none; margin-bottom: 1.2rem; }
+.order-lines li { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; color: var(--grey); }
+.order-lines li:last-child { border: none; }
+.order-lines li strong { color: var(--dark); }
+.order-total-box { background: var(--dark); color: white; border-radius: 10px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.order-total-box .t-label { font-size: 0.8rem; opacity: 0.6; }
+.order-total-box .t-price { font-size: 1.4rem; font-weight: 800; }
+.order-perks { list-style: none; }
+.order-perks li { font-size: 0.8rem; color: var(--grey); padding: 0.25rem 0; display: flex; gap: 0.4rem; }
+
+/* SUCCESS */
+#success-page { display: none; position: fixed; inset: 0; z-index: 10000; background: var(--white); align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 2rem; }
+#success-page.visible { display: flex; }
+.success-emoji { font-size: 5rem; margin-bottom: 1rem; animation: pop 0.5s ease; }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+#success-page h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+#success-page p { color: var(--grey); max-width: 400px; line-height: 1.7; margin-bottom: 2rem; }
+.booking-ref { background: #f5f5f5; border-radius: 10px; padding: 0.75rem 2rem; font-size: 0.88rem; color: var(--grey); margin-bottom: 2rem; }
+.booking-ref strong { color: var(--dark); font-weight: 800; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-cards { grid-template-columns: 1fr 1fr; }
+  .dest-grid { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: 1fr 1fr; }
+  .book-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .pay-content { grid-template-columns: 1fr; }
+  .order-card { position: static; }
+}
+@media(max-width:600px){
+  .exp-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-cards { grid-template-columns: 1fr; }
+  .c-slide { min-width: 260px; }
+  .p-slide { min-width: 260px; height: 170px; }
+  .form-row { grid-template-columns: 1fr; }
+  .pay-methods { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo-text">Flavour<span>VR</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#carousel-section">Destinations</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book" class="nav-btn">Book now 🎟️</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#carousel-section" onclick="closeMob()">Destinations</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#book" onclick="closeMob()">Book now 🎟️</a>
+</div>
+
+<!-- OFFER BAR -->
+<div class="offer-bar" id="offer-bar">
+  🎉 Special offer — use code <code onclick="copyCode(this)">TASTE10</code> for 10% off your first tour!
+  <button class="offer-close" onclick="document.getElementById('offer-bar').style.display='none'">✕</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <h1>Travel the world<br>with <span class="highlight">Virtual Reality 🥽</span></h1>
+  <p>No flights, no passport, no stress. Experience amazing food cultures from Italy, Japan, Mexico and more — all from your sofa.</p>
+  <div class="hero-btns">
+    <a href="#book" class="btn btn-primary">Book a tour 🎟️</a>
+    <a href="#carousel-section" class="btn btn-outline">See destinations</a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?w=900&q=80" alt="Person using VR headset">
+  </div>
+  <div class="hero-tags">
+    <span class="hero-tag">🍕 Italy</span>
+    <span class="hero-tag">🍣 Japan</span>
+    <span class="hero-tag">🌮 Mexico</span>
+    <span class="hero-tag">🌍 World Festival</span>
+    <span class="hero-tag">✅ No headset needed</span>
+    <span class="hero-tag">💸 From €19.99</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">Who are we?</p>
+    <h2>We are a virtual food travel agency 🌮</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Our agency specializes in <strong>immersive virtual food trips</strong> powered by VR technology. We bring amazing food cultures to your headset — no flights, no expensive hotels, no stress.</p>
+        <p>We offer virtual trips to <strong>Italy, Japan, Mexico</strong> and our exclusive <strong>World Food Festival</strong> experience.</p>
+        <p>Whether you're <strong>8 or 80</strong>, FlavourVR is made for everyone who loves food and culture. It's exciting, relaxing and really fun!</p>
+        <a href="#carousel-section" class="btn btn-yellow" style="margin-top:0.5rem">See our destinations 🗺️</a>
+      </div>
+      <div class="about-cards">
+        <div class="acard"><div class="acard-icon">🌍</div><h4>4 destinations</h4><p>Italy, Japan, Mexico & World Food Festival.</p></div>
+        <div class="acard"><div class="acard-icon">🥽</div><h4>Full VR immersion</h4><p>360° views of real kitchens & markets.</p></div>
+        <div class="acard"><div class="acard-icon">👨‍👩‍👧</div><h4>Family friendly</h4><p>Mini-games & activities for all ages.</p></div>
+        <div class="acard"><div class="acard-icon">💸</div><h4>Amazing prices</h4><p>From just €19.99. Cheaper than any flight!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS CAROUSEL -->
+<section id="carousel-section">
+  <div class="carousel-header">
+    <p class="section-label">Our destinations</p>
+    <h2>4 places. Infinite flavours. 🔥</h2>
+    <p>Click a destination to book it directly!</p>
+  </div>
+  <div class="carousel-wrap" id="main-wrap">
+    <div class="carousel-track" id="main-track">
+      <div class="c-slide" data-idx="0">
+        <div class="c-slide-img">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Italy" draggable="false">
+          <div class="c-slide-badge">🇮🇹 Europe</div>
+        </div>
+        <div class="c-slide-body">
+          <h3>Italy – Pizza & Pasta</h3>
+          <p>Explore Neapolitan kitchens, walk through Rome and discover the secrets of fresh pasta. Bellissimo! 🤌</p>
+          <div class="c-slide-footer">
+            <span class="c-slide-price">From €24.99</span>
+            <button class="c-slide-btn" onclick="openPay(0)">Book →</button>
+          </div>
+        </div>
+      </div>
+      <div class="c-slide" data-idx="1">
+        <div class="c-slide-img">
+          <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Japan" draggable="false">
+          <div class="c-slide-badge">🇯🇵 Asia</div>
+        </div>
+        <div class="c-slide-body">
+          <h3>Japan – Sushi & Culture</h3>
+          <p>Visit a Tokyo sushi bar, explore Kyoto temples and experience the beautiful sounds of Japanese nature. 🎋</p>
+          <div class="c-slide-footer">
+            <span class="c-slide-price">From €29.99</span>
+            <button class="c-slide-btn" onclick="openPay(1)">Book →</button>
+          </div>
+        </div>
+      </div>
+      <div class="c-slide" data-idx="2">
+        <div class="c-slide-img">
+          <img src="https://images.unsplash.com/photo-1528139030946-7e39e3985726?w=600&q=80" alt="Mexico" draggable="false">
+          <div class="c-slide-badge">🇲🇽 Americas</div>
+        </div>
+        <div class="c-slide-body">
+          <h3>Mexico – Tacos & Spice</h3>
+          <p>Walk through a colourful street taco market, see the Day of the Dead parade and discover ancient ruins. 🌶️</p>
+          <div class="c-slide-footer">
+            <span class="c-slide-price">From €19.99</span>
+            <button class="c-slide-btn" onclick="openPay(2)">Book →</button>
+          </div>
+        </div>
+      </div>
+      <div class="c-slide" data-idx="3">
+        <div class="c-slide-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="World Festival" draggable="false">
+          <div class="c-slide-badge">✨ Exclusive</div>
+        </div>
+        <div class="c-slide-body">
+          <h3>World Food Festival</h3>
+          <p>30+ countries, amazing live music and the best food from every corner of the planet. 🎉</p>
+          <div class="c-slide-footer">
+            <span class="c-slide-price">From €39.99</span>
+            <button class="c-slide-btn" onclick="openPay(3)">Book →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-nav">
+    <button class="cnav-btn" id="prev">←</button>
+    <div class="carousel-dots" id="cdots">
+      <div class="cdot active" data-i="0"></div>
+      <div class="cdot" data-i="1"></div>
+      <div class="cdot" data-i="2"></div>
+      <div class="cdot" data-i="3"></div>
+    </div>
+    <button class="cnav-btn" id="next">→</button>
+  </div>
+</section>
+
+<!-- PHOTO CAROUSEL -->
+<section id="photo-section">
+  <div class="photo-header container">
+    <p class="section-label">VR in action</p>
+    <h2>See what awaits you 👀</h2>
+    <p>Drag with your mouse to explore more photos →</p>
+  </div>
+  <div class="photo-track-wrap" id="photo-wrap" style="margin-top:2rem">
+    <div class="photo-track" id="photo-track">
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?w=680&q=80" alt="VR" draggable="false"><div class="p-slide-label">🥽 Full VR Immersion</div></div>
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=680&q=80" alt="Italy" draggable="false"><div class="p-slide-label">🍕 Italian Kitchen</div></div>
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=680&q=80" alt="Japan" draggable="false"><div class="p-slide-label">🍣 Tokyo Sushi Bar</div></div>
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1528139030946-7e39e3985726?w=680&q=80" alt="Mexico" draggable="false"><div class="p-slide-label">🌮 Mexican Street Market</div></div>
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1576502200916-3808e07386a5?w=680&q=80" alt="VR tech" draggable="false"><div class="p-slide-label">🎮 Interactive Experience</div></div>
+      <div class="p-slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=680&q=80" alt="World food" draggable="false"><div class="p-slide-label">🌍 World Food Festival</div></div>
+    </div>
+  </div>
+  <p class="drag-hint">← drag to explore →</p>
+</section>
+
+<!-- TOUR DETAILS -->
+<section id="destinations">
+  <div class="container">
+    <p class="section-label">Tour details</p>
+    <h2>Everything included in every tour ✅</h2>
+    <p class="sub">Here's what you get with each virtual trip.</p>
+    <div class="dest-grid">
+      <div class="dcard">
+        <div class="dcard-photo"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Italy"><div class="dcard-photo-overlay"><span>🇮🇹 Italy – Pizza & Pasta</span></div></div>
+        <div class="dcard-body">
+          <ul>
+            <li>Explore a real Neapolitan pizza kitchen in 360°</li>
+            <li>Discover the secrets of fresh pasta-making with a local chef</li>
+            <li>Walk through the beautiful streets of Rome virtually</li>
+            <li>Climb the steps of the Colosseum — no queues! 😂</li>
+          </ul>
+          <div class="dcard-pills">
+            <span class="pill pill-grey">⏱ 2 hours</span>
+            <span class="pill pill-orange">From €24.99</span>
+            <span class="pill pill-yellow">🎮 Pizza mini-game</span>
+          </div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-photo"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Japan"><div class="dcard-photo-overlay"><span>🇯🇵 Japan – Sushi & Culture</span></div></div>
+        <div class="dcard-body">
+          <ul>
+            <li>Visit a traditional sushi bar in the heart of Tokyo</li>
+            <li>Learn how sushi chefs train for years to perfect their craft</li>
+            <li>Explore the amazing temples of Kyoto at sunrise</li>
+            <li>Experience the relaxing sounds of Japanese nature 🎐</li>
+          </ul>
+          <div class="dcard-pills">
+            <span class="pill pill-grey">⏱ 2 hours</span>
+            <span class="pill pill-orange">From €29.99</span>
+            <span class="pill pill-yellow">🎮 Sushi roll game</span>
+          </div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-photo"><img src="https://images.unsplash.com/photo-1528139030946-7e39e3985726?w=600&q=80" alt="Mexico"><div class="dcard-photo-overlay"><span>🇲🇽 Mexico – Tacos & Spice</span></div></div>
+        <div class="dcard-body">
+          <ul>
+            <li>Walk through a vibrant and exciting street taco market</li>
+            <li>Learn the history of Mexican spices and ingredients</li>
+            <li>Experience the colourful Day of the Dead parade 💀</li>
+            <li>Discover ancient Aztec ruins in an interactive tour</li>
+          </ul>
+          <div class="dcard-pills">
+            <span class="pill pill-grey">⏱ 1.5 hours</span>
+            <span class="pill pill-orange">From €19.99</span>
+            <span class="pill pill-yellow">🎮 Salsa cooking game</span>
+          </div>
+        </div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-photo"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="World Festival"><div class="dcard-photo-overlay"><span>🌍 World Food Festival</span></div></div>
+        <div class="dcard-body">
+          <ul>
+            <li>Visit food stands from over 30 countries in one virtual festival</li>
+            <li>Meet virtual chefs from around the world</li>
+            <li>Enjoy amazing live music and cultural performances 🎶</li>
+            <li>A relaxing and fun experience for the whole family</li>
+          </ul>
+          <div class="dcard-pills">
+            <span class="pill pill-grey">⏱ 3 hours</span>
+            <span class="pill pill-orange">From €39.99</span>
+            <span class="pill pill-yellow">🎮 World recipe quiz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0.5rem"><p class="section-label">The FlavourVR experience</p></div>
+    <h2>This is not just a virtual trip. It's a real feeling. 🤯</h2>
+    <p class="sub">Our experiences are designed to make you feel like you are actually there.</p>
+    <div class="exp-grid">
+      <div class="ebox"><div class="ebox-icon">🌐</div><h3>360° Immersive View</h3><p>Look in every direction and feel like you are really there. Filmed in real locations worldwide.</p></div>
+      <div class="ebox"><div class="ebox-icon">🔊</div><h3>Music & Authentic Sounds</h3><p>Hear the sizzle of a pizza oven, a Japanese market or the music of a Mexican festival.</p></div>
+      <div class="ebox"><div class="ebox-icon">🎮</div><h3>Interactive Activities</h3><p>Every tour has interactive mini-games — you don't just watch, you participate. So much fun!</p></div>
+      <div class="ebox"><div class="ebox-icon">👨‍🍳</div><h3>Real Chef Guides</h3><p>Our virtual guides are real chefs and food experts who love sharing their culture and recipes.</p></div>
+      <div class="ebox"><div class="ebox-icon">😌</div><h3>Relaxing & Exciting</h3><p>Whether you want a relaxing tour or an exciting adventure, we have the perfect trip for you.</p></div>
+      <div class="ebox"><div class="ebox-icon">📱</div><h3>Works on Any Device</h3><p>Use a VR headset, smartphone or tablet. FlavourVR works everywhere so everyone can join.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <p class="section-label">What people say</p>
+    <h2>50,000+ happy travellers ⭐</h2>
+    <p class="sub">Don't just take our word for it — here's what our customers think.</p>
+    <div class="reviews-grid">
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#fff0ee;color:#FF4D1C">S</div><div><div class="rcard-name">Sofia M.</div><div class="rcard-from">Madrid, Spain</div></div></div>
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"I literally cried when I saw the streets of Naples in VR. It felt so real! My whole family did the Italy tour together on a Sunday afternoon. Amazing experience."</p>
+        <span class="rcard-tag">🇮🇹 Italy tour</span>
+      </div>
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#e8f7f0;color:#00aa66">L</div><div><div class="rcard-name">Luca B.</div><div class="rcard-from">Barcelona, Spain</div></div></div>
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"The Japan tour is absolutely incredible. The sushi bar scene is so detailed you can almost smell the fish. The mini-game is super fun too — my kids loved it!"</p>
+        <span class="rcard-tag">🇯🇵 Japan tour</span>
+      </div>
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#fff8e0;color:#cc8800">A</div><div><div class="rcard-name">Ana R.</div><div class="rcard-from">Valencia, Spain</div></div></div>
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"I did the Mexico tour and the Day of the Dead parade gave me goosebumps! The colours, the music, the energy — all from my living room. Worth every euro! 🌮"</p>
+        <span class="rcard-tag">🇲🇽 Mexico tour</span>
+      </div>
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#f0f0ff;color:#5544dd">M</div><div><div class="rcard-name">Marco T.</div><div class="rcard-from">Rome, Italy</div></div></div>
+        <div class="rcard-stars">★★★★☆</div>
+        <p class="rcard-text">"The World Food Festival is honestly the best one. 30 countries in one session! I learned so many things about food I never knew. Would 100% recommend."</p>
+        <span class="rcard-tag">🌍 World Festival</span>
+      </div>
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#ffe8f0;color:#cc2266">E</div><div><div class="rcard-name">Emma W.</div><div class="rcard-from">London, UK</div></div></div>
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"Booking was super easy and everything worked perfectly on my iPad. No VR headset needed! The pizza-making game had me laughing for 20 minutes 😂"</p>
+        <span class="rcard-tag">🇮🇹 Italy tour</span>
+      </div>
+      <div class="rcard">
+        <div class="rcard-head"><div class="rcard-avatar" style="background:#e8f4ff;color:#1166cc">J</div><div><div class="rcard-name">James K.</div><div class="rcard-from">Dublin, Ireland</div></div></div>
+        <div class="rcard-stars">★★★★★</div>
+        <p class="rcard-text">"I used FlavourVR as a school project and my teacher was blown away. The content is educational AND fun. It covers culture, history and food all in one. Love it."</p>
+        <span class="rcard-tag">🇯🇵 Japan tour</span>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy customers</div></div>
+      <div class="stat"><div class="stat-num">4.9 ⭐</div><div class="stat-label">Average rating</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Destinations</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Would recommend</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label" style="text-align:center">FAQ</p>
+    <h2>Got questions? 🙋</h2>
+    <p class="sub">Here are the most common questions we get.</p>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need a VR headset?<span class="faq-icon">+</span></button>
+        <div class="faq-ans">No! You don't need any special equipment. FlavourVR works on your smartphone, tablet, laptop or computer. A VR headset makes it even more immersive, but it's completely optional.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long does each virtual tour last?<span class="faq-icon">+</span></button>
+        <div class="faq-ans">Italy and Japan tours last around 2 hours, Mexico is 1.5 hours, and the World Food Festival is our longest at 3 hours. You can pause and continue at any time.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I cancel or reschedule my booking?<span class="faq-icon">+</span></button>
+        <div class="faq-ans">Yes! You can cancel or reschedule for free up to 24 hours before your tour. We want you to enjoy the experience at the best time for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is FlavourVR suitable for children?<span class="faq-icon">+</span></button>
+        <div class="faq-ans">100% yes! All our tours are family-friendly and designed for all ages. Each tour includes interactive mini-games that children especially love. We recommend ages 6 and up.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I access the tour after booking?<span class="faq-icon">+</span></button>
+        <div class="faq-ans">After booking you'll receive an email with your access link and a QR code. You can also download the FlavourVR app on iOS or Android. It's super easy!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BOOK -->
+<section id="book">
+  <div class="container">
+    <p class="section-label">How to book</p>
+    <h2>3 easy steps. That's it! 🙌</h2>
+    <div class="book-grid">
+      <div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div><h4>Visit our website</h4><p>Go to <strong>www.flavourvr.com</strong> and browse all our destinations and tours.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div><h4>Choose your destination</h4><p>Select the tour you want, choose your date and the number of people joining you.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div><h4>Pay online & download our app</h4><p>Pay securely online, download the <strong>FlavourVR app</strong> and you're ready to go! 🚀</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="book-box">
+        <div class="book-box-emoji">🥽</div>
+        <h3>Ready to taste<br>the world?</h3>
+        <p>Join over 50,000 food lovers who have already explored the world with FlavourVR. Your adventure starts today!</p>
+        <a href="#" class="btn btn-white" onclick="openPay(0);return false;">Book your first tour →</a>
+        <p class="book-note">From €19.99 · No headset needed · Cancel anytime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo-text" style="display:block;margin-bottom:0.75rem">Flavour<span>VR</span></a>
+      <p>The world's first virtual reality food travel agency. Taste the world from your sofa. 🛋️</p>
+      <div class="socials">
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">🎵</a>
+        <a class="social-link" href="#">▶️</a>
+        <a class="social-link" href="#">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul><li><a href="#">🇮🇹 Italy</a></li><li><a href="#">🇯🇵 Japan</a></li><li><a href="#">🇲🇽 Mexico</a></li><li><a href="#">🌍 World Festival</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul><li><a href="#">About us</a></li><li><a href="#">How it works</a></li><li><a href="#">Pricing</a></li><li><a href="#">Contact</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul><li><a href="#faq">FAQ</a></li><li><a href="#">Download app</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms-of-use.html">Terms of use</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year">2026</span> FlavourVR · All rights reserved · Made with ❤️ and a lot of tacos 🌮</p>
+    <div class="footer-badges">
+      <span class="badge">🧪 Demo project</span>
+      <span class="badge">📱 App available</span>
+      <span class="badge">🌍 4 destinations</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PAYMENT PAGE -->
+<div id="payment-page">
+  <div class="pay-topbar">
+    <button class="pay-back-btn" onclick="closePay()">← Back</button>
+    <div class="pay-topbar-logo">Flavour<span>VR</span></div>
+    <div class="pay-lock">🧪 Demo checkout</div>
+  </div>
+  <div class="pay-content">
+    <div class="pay-left">
+      <h2>Complete your booking</h2>
+      <p>You're almost there! Fill in your details to confirm.</p>
+      <div class="form-section">
+        <h3>📅 Trip details</h3>
+        <div class="form-row">
+          <div class="form-field"><label>Date</label><input type="date" id="pay-date"></div>
+          <div class="form-field"><label>Number of people</label><select><option>1 person</option><option selected>2 people</option><option>3 people</option><option>4 people</option><option>5+ people</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>First name</label><input type="text" placeholder="Maria" autocomplete="off"></div>
+          <div class="form-field"><label>Last name</label><input type="text" placeholder="García" autocomplete="off"></div>
+        </div>
+        <div class="form-field"><label>Email address</label><input type="email" placeholder="maria@email.com" autocomplete="off"></div>
+      </div>
+      <div class="form-section">
+        <h3>💳 Payment</h3>
+        <p style="background:rgba(239,68,68,.10);border-left:3px solid #ef4444;border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:0 0 1rem;font-size:.85rem;line-height:1.55">
+          <strong>Demonstration only — please don't type a real card.</strong><br>
+          FlavourVR is a portfolio demo. No payment is processed, nothing is sent anywhere
+          and no data leaves your browser. The fields below are here to show the interface.
+        </p>
+        <div class="pay-methods">
+          <div class="pay-method active" onclick="selectPay(this)">💳 Card</div>
+          <div class="pay-method" onclick="selectPay(this)">🅿️ PayPal</div>
+          <div class="pay-method" onclick="selectPay(this)">📱 Apple Pay</div>
+        </div>
+        <div class="form-field">
+          <label>Card number</label>
+          <div class="card-wrap">
+            <input type="text" id="card-num" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off" inputmode="numeric" aria-label="Demo card number">
+            <div class="card-logos"><div class="clogo clogo-visa">VISA</div><div class="clogo clogo-mc">MC</div></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" autocomplete="off" inputmode="numeric"></div>
+          <div class="form-field"><label>CVV</label><input type="text" placeholder="•••" maxlength="3" autocomplete="off" inputmode="numeric"></div>
+        </div>
+        <div class="form-field"><label>Name on card</label><input type="text" placeholder="MARIA GARCIA" autocomplete="off"></div>
+      </div>
+      <button class="pay-submit" onclick="completePayment()">🎟️ Pay & confirm →</button>
+      <p class="pay-note">🧪 Demonstration — no real payment is made and no data is stored</p>
+    </div>
+    <div>
+      <div class="order-card">
+        <h3>Your order summary</h3>
+        <div class="order-dest-box">
+          <div class="order-emoji" id="order-emoji">🍕</div>
+          <div>
+            <div class="order-dest-name" id="order-name">Italy – Pizza & Pasta</div>
+            <div class="order-dest-sub" id="order-sub">Rome, Naples & Amalfi · 2h</div>
+          </div>
+        </div>
+        <ul class="order-lines">
+          <li><span>Base price</span><strong id="order-base">€24.99</strong></li>
+          <li><span>2 people × <span id="order-pp">€24.99</span></span><strong id="order-total-sub">€49.98</strong></li>
+          <li><span>Platform fee</span><strong>€2.00</strong></li>
+          <li><span>VR access</span><strong>Free ✅</strong></li>
+        </ul>
+        <div class="order-total-box">
+          <div class="t-label">Total</div>
+          <div class="t-price" id="order-total">€51.98</div>
+        </div>
+        <ul class="order-perks">
+          <li>✅ Instant confirmation</li>
+          <li>🔄 Cancel anytime</li>
+          <li>📱 Works on all devices</li>
+          <li>🎮 Mini-game included</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div id="success-page">
+  <div class="success-emoji">🎉</div>
+  <h2>Booking confirmed!</h2>
+  <p>Your FlavourVR adventure is booked! Check your email for your access link. Get ready to taste the world. 🥽</p>
+  <div class="booking-ref">Booking reference: <strong id="booking-ref">FVR-2025-XXXX</strong></div>
+  <a href="#" class="btn btn-primary" onclick="closeSuccess();return false;">← Back to FlavourVR</a>
+</div>
+
+<script>
+// NAVBAR
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+});
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobile-menu');
+ham.addEventListener('click', () => mob.classList.toggle('open'));
+function closeMob() { mob.classList.remove('open'); }
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const was = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!was) item.classList.add('open');
+}
+
+// COPY CODE
+function copyCode(el) {
+  navigator.clipboard.writeText(el.textContent).catch(() => {});
+  const orig = el.textContent;
+  el.textContent = 'Copied!';
+  setTimeout(() => el.textContent = orig, 1800);
+}
+
+// MAIN CAROUSEL
+const track = document.getElementById('main-track');
+const slides = track.querySelectorAll('.c-slide');
+const cdots = document.querySelectorAll('#cdots .cdot');
+let cur = 0, isDrag = false, dragStart = 0, dragScrollStart = 0, hasMoved = false;
+
+function slideW() { return slides[0].offsetWidth + 19; }
+function maxIdx() {
+  const vis = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  return Math.max(0, slides.length - vis);
+}
+function goTo(i) {
+  cur = Math.max(0, Math.min(i, maxIdx()));
+  track.style.transform = `translateX(-${cur * slideW()}px)`;
+  track.style.transition = 'transform 0.4s cubic-bezier(.4,0,.2,1)';
+  cdots.forEach((d, j) => d.classList.toggle('active', j === cur));
+}
+document.getElementById('next').addEventListener('click', () => goTo(cur + 1));
+document.getElementById('prev').addEventListener('click', () => goTo(cur - 1));
+cdots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+window.addEventListener('resize', () => goTo(cur));
+
+const mWrap = document.getElementById('main-wrap');
+mWrap.addEventListener('mousedown', e => {
+  isDrag = true; hasMoved = false;
+  dragStart = e.pageX; dragScrollStart = cur * slideW();
+  mWrap.classList.add('dragging'); track.style.transition = 'none';
+});
+window.addEventListener('mousemove', e => {
+  if (!isDrag) return;
+  const dx = dragStart - e.pageX;
+  if (Math.abs(dx) > 5) hasMoved = true;
+  const pos = Math.max(0, Math.min(dragScrollStart + dx, maxIdx() * slideW()));
+  track.style.transform = `translateX(-${pos}px)`;
+});
+window.addEventListener('mouseup', e => {
+  if (!isDrag) return;
+  isDrag = false; mWrap.classList.remove('dragging');
+  const dx = dragStart - e.pageX;
+  if (!hasMoved) {
+    const idx = Array.from(slides).findIndex(s => s === e.target.closest('.c-slide'));
+    if (idx >= 0) openPay(idx);
+  } else { goTo(dx > 70 ? cur + 1 : dx < -70 ? cur - 1 : cur); }
+});
+
+// PHOTO CAROUSEL DRAG
+const pWrap = document.getElementById('photo-wrap');
+const pTrack = document.getElementById('photo-track');
+let pDrag = false, pStartX = 0, pTx = 0;
+pWrap.addEventListener('mousedown', e => { pDrag = true; pStartX = e.pageX; pWrap.classList.add('dragging'); pTrack.style.transition = 'none'; });
+window.addEventListener('mousemove', e => {
+  if (!pDrag) return;
+  const dx = e.pageX - pStartX;
+  const maxS = pTrack.scrollWidth - pWrap.offsetWidth;
+  pTx = Math.max(-maxS, Math.min(0, pTx + dx));
+  pTrack.style.transform = `translateX(${pTx}px)`;
+  pStartX = e.pageX;
+});
+window.addEventListener('mouseup', () => { if (pDrag) { pDrag = false; pWrap.classList.remove('dragging'); pTrack.style.transition = 'transform 0.3s ease'; } });
+
+// PAYMENT
+const dests = [
+  { name: 'Italy – Pizza & Pasta', sub: 'Rome, Naples & Amalfi · 2h', emoji: '🍕', price: 24.99 },
+  { name: 'Japan – Sushi & Culture', sub: 'Tokyo, Kyoto & Mount Fuji · 2h', emoji: '🍣', price: 29.99 },
+  { name: 'Mexico – Tacos & Spice', sub: 'Mexico City & Oaxaca · 1.5h', emoji: '🌮', price: 19.99 },
+  { name: 'World Food Festival', sub: 'Global exclusive · 3h', emoji: '🌍', price: 39.99 }
+];
+function openPay(i) {
+  const d = dests[i] || dests[0];
+  document.getElementById('order-emoji').textContent = d.emoji;
+  document.getElementById('order-name').textContent = d.name;
+  document.getElementById('order-sub').textContent = d.sub;
+  document.getElementById('order-base').textContent = '€' + d.price.toFixed(2);
+  document.getElementById('order-pp').textContent = '€' + d.price.toFixed(2);
+  const sub = (d.price * 2).toFixed(2);
+  document.getElementById('order-total-sub').textContent = '€' + sub;
+  document.getElementById('order-total').textContent = '€' + (parseFloat(sub) + 2).toFixed(2);
+  const pp = document.getElementById('payment-page');
+  pp.classList.add('visible'); pp.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  const dt = new Date(); dt.setDate(dt.getDate() + 7);
+  document.getElementById('pay-date').valueAsDate = dt;
+}
+function closePay() { document.getElementById('payment-page').classList.remove('visible'); document.body.style.overflow = ''; }
+function selectPay(el) { document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active')); el.classList.add('active'); }
+document.getElementById('card-num').addEventListener('input', function () {
+  this.value = this.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim().slice(0, 19);
+});
+function completePayment() {
+  const ref = 'FVR-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('booking-ref').textContent = ref;
+  document.getElementById('payment-page').classList.remove('visible');
+  document.getElementById('success-page').classList.add('visible');
+}
+function closeSuccess() { document.getElementById('success-page').classList.remove('visible'); document.body.style.overflow = ''; }
+
+document.querySelectorAll('a[href="#book"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); openPay(0); });
+});
+</script>
+<script>
+  (function(){try{var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();}catch(e){}})();
+</script>
+
+</body>
+</html>
